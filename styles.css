@@ -7,15 +7,24 @@
 }
 
 :root {
-  color-scheme: light;
-  --background: #fafafa;
-  --text: #171717;
-  --secondary: #737373;
-  --rule: #dedede;
+  color-scheme: light dark;
+  --background: light-dark(#fafafa, #171717);
+  --text: light-dark(#171717, #f5f5f5);
+  --secondary: light-dark(#686868, #b8b8b8);
+  --rule: light-dark(#dedede, #3c3c3c);
+  --control-border: light-dark(#888, #777);
   --gutter: clamp(1.5rem, 5vw, 3rem);
   font-family: "Space Grotesk", system-ui, sans-serif;
   color: var(--text);
   background: var(--background);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -29,13 +38,59 @@ body {
   margin-inline: auto;
 }
 
+.preferences {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+}
+
+.preferences :is(a, button):not([hidden]) {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.preferences :is(a, button):hover {
+  border-color: var(--text);
+}
+
+.theme-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hero {
-  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.75rem, 7vw, 4.5rem);
+  padding-block: clamp(1.75rem, 5vw, 3rem) clamp(2.75rem, 7vw, 4.5rem);
 }
 
 .mark {
   display: block;
   margin-bottom: clamp(2rem, 6vw, 3.75rem);
+}
+
+:root[data-theme="dark"] .mark {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .mark {
+    filter: invert(1);
+  }
 }
 
 h1, h2, p, ul {
@@ -122,8 +177,8 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
-  outline: 2px solid currentColor;
+:is(a, button):focus-visible {
+  outline: 2px solid var(--text);
   outline-offset: 4px;
 }
 
